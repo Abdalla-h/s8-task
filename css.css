@@ -1,0 +1,138 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f7f6;
+    perspective: 1000px;
+}
+
+.main-container {
+    width: 320px;
+    height: 480px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.main-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    backface-visibility: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.front h2 {
+    margin-top: 10px;
+    color: #333;
+}
+
+.category {
+    color: #00aaff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.price {
+    color: #00aaff;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.front img {
+    width: 100%;
+    margin-top: auto;
+}
+
+.back img {
+    width: 80%; 
+    margin: 0 auto 10px auto; }
+
+.back {
+    transform: rotateY(180deg);
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+.back > * {
+    transform: rotateY(0deg); 
+}
+
+.back h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.sizes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.sizes span {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.active {
+    background: #00aaff;
+    color: white;
+    border: none;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.wishlist {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #00aaff;
+    background: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.add-to-cart {
+    flex: 1;
+    background: #00aaff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
